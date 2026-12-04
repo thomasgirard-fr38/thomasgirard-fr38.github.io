@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statistiques sportives : variance et taille d'échantillon | Thomas Girard</title>
+  <meta name="description" content="Guide méthodologique d'observation sportive : comprendre la variance à court terme, la taille d'échantillon et les bons indicateurs pour lire une saison complète.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Thomas Girard">
+  <link rel="canonical" href="https://thomasgirard-fr38.github.io/">
+  <style>
+    :root {
+      --fond: #f4f5f7;
+      --surface: #ffffff;
+      --marine: #162a45;
+      --ambre: #b46a0c;
+      --texte: #1b222c;
+      --second: #4c5868;
+      --ligne: #d4dbe3;
+      --teinte: #eef2f6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--fond);
+      color: var(--texte);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.7;
+    }
+    header.stat-barre {
+      background: var(--marine);
+      color: #f3f6fa;
+      padding: 1.35rem 1.25rem;
+      border-bottom: 4px solid var(--ambre);
+    }
+    .stat-barre-interne {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+    .stat-marque {
+      font-family: "Book Antiqua", Palatino, Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .stat-date {
+      font-size: 0.82rem;
+      color: #c8d4e3;
+    }
+    main.stat-corps {
+      max-width: 860px;
+      margin: 2rem auto 2.4rem;
+      padding: 0 1.25rem;
+    }
+    article.stat-feuille {
+      background: var(--surface);
+      border: 1px solid var(--ligne);
+      padding: 2.1rem 2.2rem;
+    }
+    @media (max-width: 640px) {
+      article.stat-feuille {
+        padding: 1.4rem 1.15rem;
+      }
+    }
+    h1, h2, h3 {
+      font-family: "Book Antiqua", Palatino, Georgia, serif;
+      color: var(--marine);
+    }
+    h1 {
+      margin: 0 0 1rem;
+      font-size: 1.82rem;
+      line-height: 1.26;
+    }
+    h2 {
+      margin: 1.85rem 0 0.7rem;
+      font-size: 1.27rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 2px solid var(--teinte);
+    }
+    .stat-synthese {
+      background: var(--teinte);
+      border-left: 4px solid var(--ambre);
+      padding: 0.95rem 1.15rem;
+      margin: 1.1rem 0 1.5rem;
+      font-size: 0.94rem;
+    }
+    .stat-grille {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.9rem;
+      margin: 1.15rem 0 1.55rem;
+    }
+    .stat-tuile {
+      border: 1px solid var(--ligne);
+      background: #fafbfd;
+      padding: 0.9rem;
+    }
+    .stat-etiquette {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ambre);
+    }
+    .stat-tuile h3 {
+      margin: 0.25rem 0 0.38rem;
+      font-size: 0.98rem;
+    }
+    .stat-tuile p {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--second);
+    }
+    .stat-methode {
+      border: 1px solid var(--ligne);
+      background: #f8fafc;
+      padding: 1rem 1.2rem;
+      margin: 1.2rem 0;
+    }
+    .stat-methode ul {
+      margin: 0.4rem 0 0;
+      padding-left: 1.2rem;
+    }
+    .stat-methode li {
+      margin-bottom: 0.45rem;
+    }
+    .stat-auteur {
+      margin-top: 2rem;
+      padding: 1.1rem 1.2rem;
+      background: var(--teinte);
+      border-top: 3px solid var(--marine);
+      font-size: 0.9rem;
+      color: var(--second);
+    }
+    .stat-auteur h2 {
+      margin: 0 0 0.45rem;
+      border-bottom: none;
+      padding-bottom: 0;
+      font-size: 1.04rem;
+    }
+    footer.stat-pied {
+      max-width: 860px;
+      margin: 0 auto 2.4rem;
+      padding: 0 1.25rem;
+      font-size: 0.82rem;
+      color: var(--second);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    a {
+      color: var(--ambre);
+      font-weight: 700;
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Statistiques sportives : comprendre la variance et la taille d'échantillon sur une saison",
+    "description": "Guide méthodologique d'observation sportive pour distinguer le bruit statistique de court terme des tendances durables d'une équipe au fil d'une saison complète.",
+    "inLanguage": "fr-FR",
+    "datePublished": "2026-12-04",
+    "dateModified": "2026-12-04",
+    "author": {
+      "@type": "Person",
+      "name": "Thomas Girard",
+      "jobTitle": "Rédacteur indépendant en analyse sportive, statistiques et culture des jeux",
+      "homeLocation": {
+        "@type": "Place",
+        "name": "Bordeaux, France"
+      }
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="stat-barre">
+    <div class="stat-barre-interne">
+      <div class="stat-marque">Carnets d'Analyse Sportive</div>
+      <div class="stat-date">Bordeaux, France | 2026-12-04 | Statistiques sportives</div>
+    </div>
+  </header>
+
+  <main class="stat-corps">
+    <article class="stat-feuille">
+      <h1>Statistiques sportives : comprendre la variance et la taille d'échantillon sur une saison</h1>
+
+      <div class="stat-synthese">
+        <strong>Repère essentiel :</strong> sur cinq ou six rencontres, une série de victoires ou de défaites reflète souvent autant la dispersion aléatoire que le niveau réel d'une équipe. Une observation rigoureuse demande des volumes suffisants et des indicateurs replacés dans leur contexte.
+      </div>
+
+      <p>À Bordeaux comme dans toute ville attachée au rugby et au football, les commentaires d'après-match résument volontiers la valeur d'un collectif à ses deux dernières sorties. Pourtant, un sport à faible nombre de buts ou d'essais laisse une large place aux faits isolés : un tir sur le poteau, une pénalité manquée sous la pluie ou une expulsion précoce modifient un score sans transformer la solidité structurelle d'une équipe.</p>
+
+      <h2>1. Pourquoi les petites séries trompent facilement l'observateur</h2>
+      <p>En statistique descriptive, la variabilité naturelle d'une série diminue lentement lorsque le nombre d'observations augmente. Les ressources méthodologiques publiées par l'<a href="https://www.insee.fr/" rel="noopener noreferrer">INSEE</a> rappellent qu'un taux ou une moyenne calculés sur un petit effectif s'accompagnent toujours d'une marge d'incertitude importante. Tirer une règle générale après quatre journées de championnat revient donc à confondre fluctuations passagères et tendance durable.</p>
+      <p>Les données ouvertes diffusées par le <a href="https://www.sports.gouv.fr/" rel="noopener noreferrer">Ministère des Sports</a> illustrent également la diversité des calendriers, des rythmes de compétition et de la densité de licenciés selon les disciplines en France. Comparer deux sports ou deux divisions sans tenir compte du nombre réel de possessions ou d'actions décisives fausse rapidement l'interprétation d'un classement brut.</p>
+
+      <h2>2. Quatre repères concrets pour lire un tableau de résultats</h2>
+      <div class="stat-grille">
+        <div class="stat-tuile">
+          <div class="stat-etiquette">30+ matchs</div>
+          <h3>Volume minimal</h3>
+          <p>Observer au moins une demi-saison avant de comparer le jeu produit au classement affiché.</p>
+        </div>
+        <div class="stat-tuile">
+          <div class="stat-etiquette">Lieu et repos</div>
+          <h3>Contexte du calendrier</h3>
+          <p>Séparer les rencontres à domicile et à l'extérieur, ainsi que les semaines avec déplacements rapprochés.</p>
+        </div>
+        <div class="stat-tuile">
+          <div class="stat-etiquette">Volume d'actions</div>
+          <h3>Au-delà du score</h3>
+          <p>Croiser occasions créées, discipline, phases arrêtées et ballons concédés plutôt que le seul résultat final.</p>
+        </div>
+        <div class="stat-tuile">
+          <div class="stat-etiquette">Médiane et écart</div>
+          <h3>Poids des extrêmes</h3>
+          <p>Vérifier qu'un match exceptionnellement prolifique ne tire pas artificiellement la moyenne globale vers le haut.</p>
+        </div>
+      </div>
+
+      <h2>3. Construire une grille d'observation sobre et reproductible</h2>
+      <p>Pour suivre un championnat avec recul et sans réagir à chaud après chaque journée, trois habitudes simples suffisent dans un tableau de suivi ou un carnet papier :</p>
+      <div class="stat-methode">
+        <ul>
+          <li>Définir avant la rencontre deux critères factuels vérifiables, comme la régularité défensive sur coups de pied arrêtés ou la rotation de l'effectif titulaire.</li>
+          <li>Conserver l'historique complet des matchs compliqués, sans écarter les contre-exemples qui nuancent une impression initiale.</li>
+          <li>Relire ses notes par blocs de dix journées afin de mesurer sereinement l'évolution réelle d'une équipe et la qualité de ses adversaires successifs.</li>
+        </ul>
+      </div>
+
+      <section class="stat-auteur">
+        <h2>À propos du rédacteur</h2>
+        <p><strong>Thomas Girard</strong> est rédacteur indépendant basé à Bordeaux (Gironde). Il publie des notes méthodologiques consacrées à l'analyse sportive, aux probabilités, à l'histoire des jeux de stratégie et au cadre réglementaire français. Contenu strictement informatif.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="stat-pied">
+    <span>Thomas Girard | Bordeaux, France</span>
+    <span>Note indépendante : Statistiques sportives et méthode d'observation</span>
+  </footer>
+</body>
+</html>
