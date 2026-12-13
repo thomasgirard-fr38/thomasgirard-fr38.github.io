@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lire les statistiques avancées en sport collectif : expected goals, possession et échantillon | Thomas Girard</title>
+  <meta name="description" content="Méthode pratique pour lire les statistiques avancées en sport collectif : expected goals, rythme de possession et taille d'échantillon sur une saison.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Thomas Girard">
+  <link rel="canonical" href="https://thomasgirard-fr38.github.io/notes/statistiques-avancees-sport-collectif-xg-possession.html">
+  <style>
+    :root { --fond: #f4f5f7; --surface: #ffffff; --marine: #162a45; --ambre: #b46a0c; --texte: #1b222c; --second: #4c5868; --ligne: #d4dbe3; --teinte: #eef2f6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--fond); color: var(--texte); font-family: "Segoe UI", system-ui, -apple-system, sans-serif; font-size: 15.5px; line-height: 1.7; }
+    header.stat-barre { background: var(--marine); color: #f3f6fa; padding: 1.35rem 1.25rem; border-bottom: 4px solid var(--ambre); }
+    .stat-barre-interne { max-width: 860px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.75rem; }
+    .stat-marque { font-family: "Book Antiqua", Palatino, Georgia, serif; font-size: 1.08rem; font-weight: 700; letter-spacing: 0.02em; color: #f3f6fa; text-decoration: none; }
+    .retour-lien { font-size: 0.85rem; color: #f1cf9b; text-decoration: none; font-weight: 700; }
+    main.stat-corps { max-width: 860px; margin: 2rem auto 2.4rem; padding: 0 1.25rem; }
+    article.stat-feuille { background: var(--surface); border: 1px solid var(--ligne); padding: 2.1rem 2.2rem; }
+    @media (max-width: 640px) { article.stat-feuille { padding: 1.4rem 1.15rem; } }
+    h1, h2, h3 { font-family: "Book Antiqua", Palatino, Georgia, serif; color: var(--marine); }
+    h1 { margin: 0 0 1rem; font-size: 1.82rem; line-height: 1.26; }
+    h2 { margin: 1.85rem 0 0.7rem; font-size: 1.27rem; padding-bottom: 0.35rem; border-bottom: 2px solid var(--teinte); }
+    .stat-synthese { background: var(--teinte); border-left: 4px solid var(--ambre); padding: 0.95rem 1.15rem; margin: 1.1rem 0 1.5rem; font-size: 0.94rem; }
+    table.stat-tableau { width: 100%; border-collapse: collapse; margin: 1.1rem 0 1.5rem; font-size: 0.9rem; }
+    table.stat-tableau th, table.stat-tableau td { border: 1px solid var(--ligne); padding: 0.6rem 0.72rem; text-align: left; vertical-align: top; }
+    table.stat-tableau th { background: var(--teinte); color: var(--marine); }
+    .stat-methode { border: 1px solid var(--ligne); background: #f8fafc; padding: 1rem 1.2rem; margin: 1.2rem 0; }
+    .stat-methode ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+    .stat-methode li { margin-bottom: 0.45rem; }
+    .stat-auteur { margin-top: 2rem; padding: 1.1rem 1.2rem; background: var(--teinte); border-top: 3px solid var(--marine); font-size: 0.9rem; color: var(--second); }
+    footer.stat-pied { max-width: 860px; margin: 0 auto 2.4rem; padding: 0 1.25rem; font-size: 0.82rem; color: var(--second); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; }
+    a { color: var(--ambre); font-weight: 700; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Lire les statistiques avancées en sport collectif : expected goals, possession et échantillon",
+    "description": "Méthode pratique pour lire les statistiques avancées en sport collectif : expected goals, rythme de possession et taille d'échantillon sur une saison.",
+    "inLanguage": "fr-FR",
+    "datePublished": "2026-12-13",
+    "dateModified": "2026-12-13",
+    "author": {
+      "@type": "Person",
+      "name": "Thomas Girard",
+      "jobTitle": "Rédacteur indépendant en analyse sportive, statistiques et culture des jeux",
+      "homeLocation": {
+        "@type": "Place",
+        "name": "Bordeaux, France"
+      }
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="stat-barre">
+    <div class="stat-barre-interne">
+      <a class="stat-marque" href="/">Carnets d'Analyse Sportive</a>
+      <a class="retour-lien" href="/">Retour à l'accueil</a>
+    </div>
+  </header>
+  <main class="stat-corps">
+    <article class="stat-feuille">
+      <h1>Lire les statistiques avancées en sport collectif : expected goals, possession et échantillon</h1>
+      <div class="stat-synthese">
+        <strong>Point essentiel :</strong> les buts attendus (expected goals ou xG) et le rythme de possession mesurent la qualité des situations créées plutôt que le seul score final. Chaque indicateur doit toujours être replacé dans son volume d'actions et son calendrier.
+      </div>
+      <p>Dans les sports collectifs comme le football, le rugby ou le handball, le score résume rarement le déroulement réel d'une rencontre. Une équipe peut dominer territorialement pendant une heure puis s'incliner sur un contre isolé, ou l'emporter grâce à une réussite inhabituelle. Les statistiques avancées aident à séparer le jeu produit de la réussite ponctuelle.</p>
+      <h2>1. Comprendre les expected goals et le rythme de possession</h2>
+      <p>Les expected goals attribuent à chaque frappe une probabilité estimée de marquer selon des critères observables : distance au but, angle de tir, partie du corps et pression défensive. Cumulés sur plusieurs journées, ces xG donnent une image plus stable des occasions obtenues et concédées que le nombre brut de tirs.</p>
+      <p>Le rythme de possession complète ce regard. Deux formations totalisant vingt actions offensives n'ont pas le même rendement si l'une joue un tempo lent et l'autre multiplie les séquences courtes. Les repères publiés par le <a href="https://www.sports.gouv.fr/" rel="noopener noreferrer">Ministère des Sports</a> sur les disciplines françaises rappellent combien les formats de jeu et les cadences de compétition diffèrent selon les sports collectifs.</p>
+      <table class="stat-tableau">
+        <thead>
+          <tr>
+            <th>Indicateur avancé</th>
+            <th>Ce qu'il éclaire</th>
+            <th>Limite à garder en tête</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Expected goals (xG)</td>
+            <td>Qualité moyenne des frappes tentées et subies</td>
+            <td>N'intègre pas les actions dangereuses sans tir</td>
+          </tr>
+          <tr>
+            <td>Rythme et tempo</td>
+            <td>Nombre de possessions utiles par rencontre</td>
+            <td>Varie selon le score en cours et la météo</td>
+          </tr>
+          <tr>
+            <td>Écart xG cumulé</td>
+            <td>Tendance hors finition exceptionnelle</td>
+            <td>Sensible aux pénaltys et aux expulsions</td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>2. Respecter la taille d'échantillon avant d'interpréter</h2>
+      <p>Même avec de bons indicateurs, conclure après trois journées mène aux mêmes erreurs qu'une lecture rapide du classement. Les fiches méthodologiques de l'<a href="https://www.insee.fr/" rel="noopener noreferrer">INSEE</a> soulignent qu'une moyenne calculée sur un effectif réduit conserve une dispersion aléatoire élevée. En pratique, un écart temporaire entre buts marqués et buts attendus traduit souvent un gardien en réussite ou quelques frappes déviées plutôt qu'une supériorité durable.</p>
+      <div class="stat-methode">
+        <ul>
+          <li>Attendre dix à quinze rencontres avant d'interpréter un écart durable entre buts marqués et buts attendus sur une même compétition.</li>
+          <li>Séparer le jeu en phase ouverte des coups de pied arrêtés et des pénaltys, dont la fréquence varie fortement d'une journée à l'autre.</li>
+          <li>Relire toujours les chiffres avec le contexte concret : niveau des adversaires affrontés, état du terrain, absences majeures et enchaînement des déplacements.</li>
+        </ul>
+      </div>
+      <section class="stat-auteur">
+        <p><strong>Thomas Girard</strong> publie depuis Bordeaux des notes méthodologiques sur l'analyse sportive. Retrouvez la note sur la variance sur une saison sur la <a href="/">page d'accueil</a>.</p>
+      </section>
+    </article>
+  </main>
+  <footer class="stat-pied">
+    <span>Thomas Girard | Bordeaux, France</span>
+    <span><a href="/">Accueil</a> | 2026-12-13</span>
+  </footer>
+</body>
+</html>
